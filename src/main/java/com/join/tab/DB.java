@@ -8,7 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class DB {
-		private static final Logger log = LoggerFactory.getLogger(DB.class);
+	private static final Logger log = LoggerFactory.getLogger(DB.class);
 
 
 	public static Connection connect() throws SQLException {
@@ -24,4 +24,6 @@ public class DB {
             return null;
         }
 	}
+
+	
 }
