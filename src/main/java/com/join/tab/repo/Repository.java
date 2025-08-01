@@ -21,11 +21,14 @@ public class Repository {
 		Connection conn = null;
 		Statement stmt = null;
 
-		var sql = "CREATE TABLE if not EXISTS products (" +
-                "    id SERIAL PRIMARY KEY," +
-                "    name VARCHAR(255) NOT NULL," +
-                "    price DECIMAL(10, 2) NOT NULL" +
-                ");";
+		var sql = """
+			CREATE TABLE IF NOT EXISTS products (
+			id SERIAL PRIMARY KEY,
+			name VARCHAR(255) NOT NULL,
+			price DECIMAL(10, 2) NOT NULL
+            );
+		""";		
+				
 		try {
 			conn = DB.connect();
 			stmt = conn.createStatement();
@@ -59,10 +62,9 @@ public class Repository {
 			conn = DB.connect();
 			pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 			
-			// bind the values
 			pstmt.setString(1, product.getName());
 			pstmt.setDouble(2, product.getPrice());
-			// execute the INSERT statement and get the inserted id
+
 			int insertedRow = pstmt.executeUpdate();
 			if (insertedRow > 0) {
 				var rs = pstmt.getGeneratedKeys();

@@ -20,7 +20,8 @@ public class DB {
 			Connection connetion = DriverManager.getConnection(jdbcUrl, user, password);
 			connetion.setAutoCommit(false);
 			return connetion;
-			
+
+
 		 } catch (SQLException  e) {
 			log.error(e.getMessage());
             return null;
