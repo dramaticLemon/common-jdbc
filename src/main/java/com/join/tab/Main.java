@@ -32,9 +32,12 @@ public class Main {
 			// }
 			
 
-			var p = Repository.findById(1);
-			if (p != null) {
-				System.out.println(p);
-			}
+			// var p = Repository.findById(1);
+			// if (p != null) {
+			// 	System.out.println(p);
+			// }
+
+			int updateRows = Repository.update(1, "Phone Cover", 22.49);
+			System.out.println("Update rows: " + updateRows);
 	}
 }
