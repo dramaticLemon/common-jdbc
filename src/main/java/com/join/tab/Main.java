@@ -37,7 +37,11 @@ public class Main {
 			// 	System.out.println(p);
 			// }
 
-			int updateRows = Repository.update(1, "Phone Cover", 22.49);
-			System.out.println("Update rows: " + updateRows);
+			// int updateRows = Repository.update(1, "Phone Cover", 22.49);
+			// System.out.println("Update rows: " + updateRows);
+
+
+			int deletedRows = Repository.delete(1);
+			System.out.println("Deleted Rows: " + deletedRows);
 	}
 }

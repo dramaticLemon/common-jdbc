@@ -122,4 +122,19 @@ public class Repository {
         return affectedRows;
 	}
 
+	public static int delete(int id) {
+		var sql = "delete from products where id=?";
+
+		try (var conn = DB.connect();
+			 var pstmt = conn.prepareStatement(sql)) {
+			
+			pstmt.setInt(1, id);
+            return pstmt.executeUpdate();
+		} catch (SQLException e) {
+            log.error(e.getMessage());
+        }
+
+		return 0;
+	}
+
 }
