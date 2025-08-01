@@ -17,13 +17,15 @@ public class DB {
             var user = DatabaseConfig.getDbUsername();
             var password = DatabaseConfig.getDbPassword();
 
-			return DriverManager.getConnection(jdbcUrl, user, password);
-
+			Connection connetion = DriverManager.getConnection(jdbcUrl, user, password);
+			connetion.setAutoCommit(false);
+			return connetion;
+			
 		 } catch (SQLException  e) {
 			log.error(e.getMessage());
             return null;
         }
 	}
 
-	
+
 }

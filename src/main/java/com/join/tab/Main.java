@@ -3,14 +3,15 @@ package com.join.tab;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.join.tab.entity.Product;
 import com.join.tab.repo.Repository;
 
 public class Main {
 	private static final Logger log = LoggerFactory.getLogger(Main.class);
 
 		public static void main(String[] args) {
-			// int id = Repository.add(new Product("Phone Case", 19.99));
-			// log.info("Inserted id: " + id);
+			int id = Repository.add(new Product("New product", 20.99));
+			log.info("Inserted id: " + id);
 
 			// var products = new ArrayList<Product>();
 
@@ -41,7 +42,7 @@ public class Main {
 			// System.out.println("Update rows: " + updateRows);
 
 
-			int deletedRows = Repository.delete(1);
-			System.out.println("Deleted Rows: " + deletedRows);
+			// int deletedRows = Repository.delete(1);
+			// System.out.println("Deleted Rows: " + deletedRows);
 	}
 }
