@@ -10,7 +10,7 @@ public class Main {
 	private static final Logger log = LoggerFactory.getLogger(Main.class);
 
 		public static void main(String[] args) {
-			int id = Repository.add(new Product("New product", 20.99));
+			int id = Repository.add(new Product("apple vision", 100));
 			log.info("Inserted id: " + id);
 
 			// var products = new ArrayList<Product>();

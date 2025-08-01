@@ -12,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.join.tab.DB;
+import com.join.tab.DataSourceProvider;
 import com.join.tab.entity.Product;
 
 public class Repository {
@@ -30,7 +31,7 @@ public class Repository {
 		""";		
 				
 		try {
-			conn = DB.connect();
+			conn = DataSourceProvider.getDataSource().getConnection();
 			stmt = conn.createStatement();
 			stmt.executeUpdate(sql);
 			conn.commit();
@@ -59,7 +60,7 @@ public class Repository {
 
 		var sql = "insert into products(name,  price)" + "values(?,?)";
 		try {
-			conn = DB.connect();
+			conn = DataSourceProvider.getDataSource().getConnection();
 			pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 			
 			pstmt.setString(1, product.getName());
@@ -100,7 +101,7 @@ public class Repository {
 		var sql = "INSERT INTO products(name, price) "
                 + "VALUES(?,?)";
 		try {
-			conn = DB.connect();
+			conn = DataSourceProvider.getDataSource().getConnection();
             pstmt = conn.prepareStatement(sql); 
             for (var product : products) {
                  pstmt.setString(1, product.getName());
@@ -131,7 +132,7 @@ public class Repository {
 		String sql = "SELECT id, name, price FROM products ORDER BY name";
 		List<Product> products = new ArrayList<>();
 
-		try (Connection conn = DB.connect();
+		try (Connection conn = DataSourceProvider.getDataSource().getConnection();
 			Statement stmt = conn.createStatement();
 			ResultSet rs = stmt.executeQuery(sql)) {
 
@@ -155,7 +156,7 @@ public class Repository {
 	public static Product findById(int id) {
 		String sql = "SELECT id, name, price FROM products WHERE id = ?";
 
-		try (Connection conn = DB.connect();
+		try (Connection conn = DataSourceProvider.getDataSource().getConnection();
 			PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
 			pstmt.setInt(1, id);
@@ -185,7 +186,7 @@ public class Repository {
 
 		int affectedRows = 0;
 		try {
-			conn  = DB.connect();
+			conn = DataSourceProvider.getDataSource().getConnection();
             pstmt = conn.prepareStatement(sql);
             pstmt.setString(1, name);
             pstmt.setDouble(2, price);
@@ -217,7 +218,7 @@ public class Repository {
 		var sql = "delete from products where id=?";
 
 		try {
-			conn = DB.connect();
+			conn = DataSourceProvider.getDataSource().getConnection();
 			pstmt = conn.prepareStatement(sql);
 			
 			pstmt.setInt(1, id);
